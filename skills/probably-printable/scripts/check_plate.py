@@ -1,5 +1,6 @@
 """Compare Bambu-style 3MF projects after an object settings edit. Read only."""
 import argparse
+import hashlib
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -13,10 +14,20 @@ def inspect(path, plate_id):
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
         require(len(names) == len(set(names)) and z.testzip() is None, "Invalid archive")
-        members = {n: (z.getinfo(n).CRC, z.getinfo(n).file_size) for n in names if n != CFG}
+        members = {}
+        for name in names:
+            if name == CFG:
+                continue
+            digest = hashlib.sha256()
+            with z.open(name) as part:
+                for block in iter(lambda: part.read(1024 * 1024), b""):
+                    digest.update(block)
+            members[name] = digest.digest()
         root = ET.fromstring(z.read(CFG))
     def field(node, key):
-        return node.find("metadata[@key='%s']" % key).attrib["value"]
+        matches = node.findall("metadata[@key='%s']" % key)
+        require(len(matches) == 1, "Missing or duplicate identifier")
+        return matches[0].attrib["value"]
     targets, others, plates = set(), set(), set()
     for plate in root.findall("plate"):
         pid = field(plate, "plater_id")
@@ -25,6 +36,9 @@ def inspect(path, plate_id):
         for instance in plate.findall("model_instance"):
             (targets if pid == plate_id else others).add(field(instance, "object_id"))
     require(targets and targets.isdisjoint(others), "Empty, missing or shared plate objects")
+    ids = [obj.attrib["id"] for obj in root.findall("object")]
+    require(len(ids) == len(set(ids)) and targets.union(others).issubset(ids),
+            "Duplicate or missing object")
     settings = {}
     for obj in root.findall("object"):
         oid = obj.attrib["id"]
@@ -52,4 +66,7 @@ def main():
             print(k, a.get(k), "->", b.get(k))
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, KeyError, ET.ParseError, OSError, zipfile.BadZipFile) as exc:
+        raise SystemExit(str(exc)) from None

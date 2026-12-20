@@ -1,37 +1,37 @@
 ---
 name: probably-printable
-description: Progetta e correggi parti e assiemi per stampa 3D FDM o FFF tramite SolidCraft MCP, prepara progetti 3MF multipiatto, verifica incastri, resistenza, orientamenti e slicing. Usa anche per diagnosticare rotture e aggiornare un singolo piatto.
+description: Progetta parti e assiemi per stampa 3D a filamento FDM o FFF tramite SolidCraft MCP. Usa per CAD stampabile, incastri, meccanismi, rotture, supporti, orientamento, ottimizzazione e verifica dei percorsi o aggiornamenti di progetti 3MF multipiatto. Also for filament printing, snap fits, mechanical failures and slicer checks.
 ---
 
-# Progettare per la stampa a filamento
+# Probably Printable
 
-## Prima di modellare
+Rispondi nella lingua dell'utente. Rispetta la fase richiesta. Per una discussione o uno schizzo fermati al confronto. Se è richiesta la realizzazione, costruisci e verifica. Per una modifica conserva quanto già funziona.
 
-- Rispetta la fase richiesta. Per una discussione o uno schizzo fermati al confronto. Per costruire o modificare geometria usa SolidCraft tramite MCP. Scopri gli strumenti disponibili, ispeziona il documento e proteggi le modifiche aperte. Se MCP risulta scollegato, controlla stato e sessioni, tenta la riconnessione locale supportata senza interrompere documenti o esporre servizi in rete. Se persiste, segnala il limite. Se il salvataggio MCP ha vincoli di percorso, individua la cartella autorizzata per la sessione MCP corrente, diversa anche fra agenti. Salva lì e verifica la copia nella destinazione richiesta. Usa una destinazione autorizzata o una esportazione locale supportata entro i permessi. Per una ricostruzione da cronologia, riapri e confronta il risultato con il documento MCP. Indica se la scheda aperta non punta al file salvato.
-- Cerca nel progetto quote, profili e prove esistenti. Identifica uso, carichi, verso della gravità, leva massima, cicli, ambiente, mano e accesso per montaggio. Conserva le interfacce già stampate. Chiedi solo dati decisivi mancanti. Distingui quote misurate, ricavate e ipotizzate. Le foto senza scala servono per la forma. Converti circonferenza in diametro con C/π e considera rastremazioni.
-- Ricava stampante, volume utile, zone escluse, ugello, materiale, piatto e slicer dal profilo effettivo o dall'utente. Evita predefiniti legati a una macchina. Se ignoti, procedi col CAD parametrico e dichiara quali verifiche restano aperte.
+## Prima di decidere
 
-## Forma e funzionamento
+- Identifica obiettivo, verso d'uso e gravità, ingombri, presa, carichi, cicli, ambiente, accesso, montaggio, pezzi da riutilizzare e strumenti disponibili. Cerca prima nelle prove e nei file del progetto. Distingui misure, quote derivate e ipotesi. Le foto senza scala documentano la forma. Chiedi solo dati mancanti decisivi.
+- Ricava dal profilo o dall'utente stampante, volume utile, zone escluse, ugello, materiale, piano e slicer. Non fissare una marca o una taglia. Se mancano dati, procedi col CAD parametrico dove possibile e specifica quali verifiche restano sospese.
+- Fissa criteri osservabili prima di modellare. Per esempio montaggio laterale senza smontare estremità, fermo prigioniero che regge una rotazione inversa e giunto che si rimuove a mano. Se il requisito è semplicità, privilegia pochi gesti, componenti trattenuti e ferramenta effettivamente disponibile. Valuta il monopezzo in base a giochi, orientamento e accessibilità.
+- Per un guasto leggi subito [Diagnosi e controprove](references/failure-analysis.md). Registra il caso che fallisce, l'alternativa e la prova che li distingue. Riproduci la condizione prima di proporre altre varianti.
 
-- Preferisci pochi pezzi, montaggio intuitivo, prese comode, sblocco accessibile e fermi trattenuti. Valuta il monopezzo solo se giochi, ponti e rimozione dei supporti lo consentono. Evita minuteria non disponibile e parti facili da perdere.
-- Segui il carico fino alla presa anche in torsione, scuotimento e apertura dal lato opposto. Per elementi a sbalzo valuta momento forza × braccio e flessione alla massima estensione. Scarica il peso su spalle, battute e superfici ampie. Usa linguette per trattenere, limita la loro corsa, raccorda le radici. Evita fulcri sottili a sbalzo. Verifica blocco intermedio, ritorno, sfilamento, usura e smontaggio senza forzare.
-- Parametrizza gli accoppiamenti. Indica gioco totale e per lato, profondità e battuta. Considera primo strato, tolleranze, materiale e scala. Ingrandire entrambi i pezzi moltiplica anche il gioco. Per dubbi proponi un provino della sola interfaccia nello stesso orientamento e profilo.
-- Riserva anche lo spazio occupato durante l'uso da oggetti esterni, dita e attrezzi. Simula con un solido di ingombro se una nervatura o un raccordo rischiano di impedire l'appoggio. Verifica equilibrio, scorrimento e verso di montaggio con le condizioni note. Evidenzia le ipotesi residue.
-- Con SolidCraft MCP consulta i comandi della sessione e isola le prove in un documento nuovo. Per modifiche ripetibili usa quote guida nominate quando disponibili. Controlla dopo la rigenerazione la cronologia per errori o funzioni soppresse, il numero di corpi e gusci e la bounding box. Esporta dal documento giusto e confronta dimensioni e volume della mesh con il CAD, tenendo conto della tessellazione e della rotazione.
-- Nelle ricostruzioni confronta sezioni omologhe dei due modelli rispetto agli stessi riferimenti. Misura posizione e profilo di fori, scassi e battute anche a diverse altezze. Volume e ingombro possono coincidere con fori fuori asse. Separa errori geometrici da approssimazioni delle curve nella mesh.
-- In SolidCraft controlla dimensioni, solidi validi e separazione delle parti mobili. Verifica ingombri, sezioni, interferenze e percorso di montaggio nelle posizioni critiche. Distingui contatto, gioco e deformazione prevista. Per immagini tecniche usa il modello reale, mostra assi, alto e verso del carico se utile.
+## Guide da usare nel lavoro
 
-## Costruzione e slicing
+Leggi le guide pertinenti prima della rispettiva operazione. Combinale quando i vincoli si influenzano.
 
-- Orienta in funzione degli sforzi e delle linee estruse. Evita trazione tra strati sulle sezioni critiche. Unisci realmente i volumi strutturali con sovrapposizione, raccordi e transizioni graduali. Anche in piano controlla se due isole si uniscono tardi proprio alla radice. Mantieni perimetri continui attraverso il rinforzo.
-- Dimensiona pareti e nervature prima di aumentare riempimento. Alleggerisci le zone scariche, rinforza localmente quelle sollecitate. Verifica che i modificatori non interrompano i percorsi o creino pareti interne al giunto.
-- Riduci supporti con facce piane, smussi, archi adatti e ponti brevi. Evita supporti intrappolati. Verifica accesso per rimuoverli, isole e sbalzi in anteprima. Controlla supporti effettivamente generati e impostazioni globali e locali. Le support fins modellate sono sperimentali, escluse di default. Se richieste, prova prima un campione per distacco, finitura e stabilità.
-- Verifica mesh chiuse, scala in mm, appoggio, distanze e limiti del piatto incluse adesione e strutture ausiliarie. Affetta con il profilo reale. Controlla anche gli avvisi incorporati nel progetto affettato (per esempio Metadata/slice_info.config), che possono mancare nel log o nel riepilogo. Ispeziona i percorsi nelle sezioni critiche. Se non puoi eseguire un controllo, dichiaralo.
+| Operazione | Procedura |
+|---|---|
+| Costruire, modificare o mostrare il modello reale | [SolidCraft tramite MCP](references/solidcraft.md). Proteggi il documento attivo e verifica il sorgente. |
+| Selezionare materiale, stimare deformazioni o durata | [Materiali](references/materials.md) e [carichi e rinforzi](references/structures.md). Segui il carico fino ai vincoli anche a leva massima. |
+| Accoppiare, replicare o scalare pezzi | [Tolleranze](references/tolerances.md). Misura entrambi gli assi, i giochi estremi e le sezioni funzionali. Usa `scripts/check_fit.py` dove applicabile. |
+| Clip, cerniere, molle, pulsanti e chiusure | [Meccanismi](references/mechanisms.md) insieme a tolleranze, materiali e carichi. Controlla corsa completa, rotazione, rilascio, ritorno e possibili uscite. |
+| Preparare una parte per la stampa | [Orientamento e consumi](references/orientation.md) e [supporti](references/supports.md). Le support fins sono sperimentali e disattivate salvo richiesta. |
+| Creare o aggiornare file, piatti o scritte | [Gestione progetto](references/projects.md). Un solo 3MF per prodotto, nome significativo e stabile, piatti nominati, sorgenti separati. Aggiorna solo ciò che serve, niente versioni numerate salvo richiesta. |
+| Affettare o verificare una stampa | [Slicing](references/slicing.md) e, per sezioni strutturali o rotture, [continuità dei percorsi](references/paths.md). Verifica radici e confini dei modificatori in sezioni distinte. Cerca isole, pareti interne, supporti e avvisi anche nell'archivio. |
 
-## Un progetto per prodotto
+I comandi Python sono relativi alla cartella di questa skill. I controlli specifici di uno slicer valgono per i formati descritti. Se incompatibili esegui verifiche equivalenti con lo slicer effettivo, registra i limiti e non interpretare dati assenti come esito positivo.
 
-- Mantieni un solo 3MF completo con nome significativo anche fuori cartella, stabile e senza suffissi di versione. Organizza piatti nominati per funzione, quantità necessarie e profilo compatibile. Raggruppa i sorgenti modificabili in Sorgenti. Conserva nomi coerenti tra CAD e slicer. Tieni prove e file intermedi in un'area temporanea e pulisci solo i tuoi scarti.
-- Per una modifica aggiorna lo stesso progetto e il solo piatto interessato. Conserva gli altri piatti, istanze, orientamenti, modificatori, colori, testi editabili, profili e personalizzazioni. Controlla riferimenti condivisi e impostazioni ereditate. Se necessario duplica internamente la risorsa per isolare la modifica. Evita conversioni distruttive in STL. Per testo personalizzabile prova modifica, salvataggio e riapertura, distinguendo incisione, rilievo e colore.
-- Per modifiche alle sole impostazioni oggetto in 3MF con Metadata/model_settings.config compatibile Bambu, esegui dalla cartella della skill `python scripts/check_plate.py originale.3mf candidato.3mf ID` usando plater_id. Confronta le differenze mostrate con la richiesta. Il controllo copre pareti, densità, trama e abilitazione supporti. Rifiuta oggetti condivisi tra piatti e altre variazioni, anche metadati rigenerati. Per geometrie, altri formati o risalvataggi completi confronta invece per piatto geometria trasformata, assegnazioni, parametri effettivi e anteprima. Verifica che il cambiamento richiesto si rifletta nei percorsi dove previsto.
-- Prepara il salvataggio in un file temporaneo. Riapri, confronta i piatti invariati e affetta quelli interessati, tutti alla prima consegna. Sostituisci il file solo dopo verifica, preservando l'originale se fallisce. Crea varianti separate solo su richiesta.
-- Consegna il percorso, cosa cambia, istruzioni essenziali di stampa e montaggio e limiti. Separa verifiche CAD, slicing e prove fisiche. Nessuna garanzia di portata dal solo CAD. Per un guasto riproduci il modo di cedimento, correggi la causa e ripeti il controllo mirato. Proponi prove progressive a banco senza esporre persone o animali.
+## Quando fermarsi e cosa consegnare
+
+1. Confronta obiettivi e misure effettive. Se trovi una collisione, una via di fuga, una parete interrotta o una modifica collaterale, correggi la causa e ripeti il controllo mirato insieme alle prove già superate che la modifica può invalidare. Se manca una misura o una prova fisica decisiva, indica il limite e proponi il campione più piccolo che riproduce davvero il problema.
+2. Per un progetto pronto alla stampa riapri il candidato completo, verifica piatti e parametri effettivi e affetta prima di sostituire il master. Conserva l'originale in caso di fallimento. Pulisci solo gli intermedi creati da te. Non avviare stampe, invii o pubblicazioni senza richiesta.
+3. Consegna collegamenti, modifiche, orientamento d'uso e di stampa, ordine di montaggio e smontaggio, esiti e avvisi. Quando utili riporta tempi, grammi e supporti per piatto. Distingui analisi dimensionale, simulazione CAD, verifica dei percorsi e prova al banco. Non dedurre portata, durata o presa reale dal solo slicing.

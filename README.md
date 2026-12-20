@@ -21,7 +21,7 @@ Or use the [portable plugin manifest](plugin.json) with a compatible plugin clie
 
 - SolidCraft connected via MCP for CAD work. The package does not install or launch an MCP server for you.
 - A compatible slicer and a real printer profile for toolpath checks. Multi-plate features depend on the slicer.
-- Python 3.10+ for the optional read-only project comparison. No third-party Python packages required for that script.
+- Python 3.10+ for the four optional command-line checks. They use only the standard library.
 
 ## Updating an existing part
 
@@ -34,10 +34,23 @@ For object settings in Bambu-style projects, run from the repository root:
 
 The last argument is the internal plater_id. Review the reported changes. The script conservatively rejects shared objects, unrelated archive changes and unsupported edits. Regenerated thumbnails can also trigger a rejection. It does not validate geometry or load capacity.
 
+## Where to start
+
+The [skill](skills/probably-printable/SKILL.md) loads focused guides for the job. See [failure analysis](skills/probably-printable/references/failure-analysis.md) for a broken part, [mechanisms](skills/probably-printable/references/mechanisms.md) for a latch, and [project management](skills/probably-printable/references/projects.md) for multi-plate updates and editable text.
+
+| Read-only tool | What it checks |
+|---|---|
+| [check_fit](skills/probably-printable/references/tolerances.md) | Worst-case per-side clearance, scaling, center offset and square rotation |
+| [check_plate](skills/probably-printable/references/projects.md) | Selected object settings in one Bambu-style plate, with conservative archive comparison |
+| [check_slice](skills/probably-printable/references/slicing.md) | Matching Bambu CLI JSON and sliced archive, including embedded warnings |
+| [check_paths](skills/probably-printable/references/paths.md) | Selected wall crossings per layer in supported Bambu text G-code |
+
+The design workflow is printer-independent. Use your slicer preview for unsupported formats. Run any script with `--help` for its arguments.
+
 ## Checks and limits
 
 Development exercises included a ribbed bookend, a reconstruction of a modular extension and a two-plate box with a lid. These were CAD and slicing checks. Check filament temperatures, clearances and load-bearing parts on your own hardware. Custom support fins remain experimental.
 
-Run the archive comparison tests with:
+See the [validation record](VALIDATION.md) for measured results and limits. Run the regression tests with:
 
     python -m unittest discover -s tests
