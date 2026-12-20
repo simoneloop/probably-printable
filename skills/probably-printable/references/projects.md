@@ -5,6 +5,7 @@
 - Scegli un nome breve e identificabile fuori cartella, per esempio «Supporto da tavolo.3mf». Usa lo stesso percorso per tutta la vita del prodotto. Evita nomi generici, date, numeri progressivi e suffissi come definitivo. Se il file esistente ha un nome diverso, evita di rompere collegamenti senza avvisare.
 - Organizza i piatti per funzione e necessità di stampa. Controlla quantità per assieme, duplicati voluti, orientamento, filamenti, pause, materiale di interfaccia e ordine di assemblaggio. Le parti provate separatamente confluiscono nel progetto comune. Non aggiungere pezzi superati o provini fra gli elementi da stampare.
 - Distingui assieme montato, disposizione sui piatti e sorgente modificabile. Tieni il CAD e le dipendenze in Sorgenti. Prova a riaprire da un altro percorso per scoprire riferimenti assoluti a file temporanei. Utilizza un'area di lavoro temporanea per candidati e rapporti, senza sovrascrivere i prototipi dell'utente o pubblicarli.
+- Prima di riutilizzare uno STEP o uno script del progetto confronta la distinta con il 3MF attuale. Verifica se l'assieme usa fermi superati, manca una dipendenza o la rigenerazione scriverebbe un secondo progetto con un nome precedente. Segnala le differenze e non eseguire alla cieca i generatori.
 
 ## Aggiornamento selettivo
 
@@ -14,6 +15,10 @@
 4. Per modifiche geometriche confronta inventario e geometria nelle coordinate del piatto, ignorando solo differenze giustificate come la rinumerazione degli ID. Controlla singolarmente gli accoppiamenti con i pezzi conservati. Una mesh nuova può invalidare la pittura delle facce. Non riutilizzare automaticamente indici di triangoli o G-code preesistente. Se lo slicer non conserva le funzionalità necessarie, riapri con quello di origine o segnala cosa impedisce la modifica.
 5. Riapri come progetto intero, senza importare solo la mesh. Affetta tutti i piatti alla prima creazione e quelli coinvolti a ogni aggiornamento. Verifica anche gli altri se cambia il profilo condiviso o la dipendenza non è chiara. Riesamina gli avvisi, compresi quelli già presenti. Un problema preesistente va distinto da una regressione.
 6. Se un controllo fallisce, preserva il master e correggi il candidato. Se il master è cambiato nel frattempo integra le modifiche concorrenti prima di sostituirlo. Dopo la verifica usa una sostituzione atomica ove disponibile e controlla il file finale. Non lasciare accanto al master copie di lavoro. Se il file è bloccato, non chiudere forzatamente applicazioni o perdere modifiche.
+
+## Consegna per chi ha già stampato
+
+Indica separatamente **da ristampare**, **da riutilizzare** e **da verificare prima del riuso**. Includi nome nel progetto, quantità, piatto e motivo. Distingui ricambi, pezzi aggiuntivi per una configurazione più lunga e parti da smontare e rimontare senza ristampa. Se basta cambiare il montaggio scrivi esplicitamente che non serve ristampare. Se è cambiato solo il profilo, valuta come sono stati prodotti i pezzi esistenti prima di scartarli. Indica come selezionare le sole istanze necessarie senza duplicare il progetto.
 
 ## Scritta personalizzabile e condivisione
 

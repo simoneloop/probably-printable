@@ -4,6 +4,8 @@ Prima di modellare individua cosa deve scorrere o ruotare, cosa deve restare sol
 
 ## Scegliere il principio di chiusura
 
+Orienta il sistema perché nella posizione normale il peso favorisca la chiusura e porti il corpo contro una battuta ampia. Confronta anche il componente ribaltato. Traccia cosa accadrebbe rimuovendo idealmente il fermo. Se il carico apre la sede o grava soprattutto su un dentino, su una linguetta elastica o su un piccolo perno, ridistribuiscilo su spalle e guide. Al fermo lascia la ritenzione. Se il verso di carico cambia, prevedi ritenzione positiva anche a peso nullo, sotto inversione e scuotimento. Controlla come si smonta senza lasciare cadere la parte sostenuta.
+
 | Esigenza | Soluzione da valutare | Controllo decisivo |
 |---|---|---|
 | Innesto rapido laterale su asta con estremità ingombranti | Sede aperta con invito e labbro elastico | Prova diametri estremi, direzione di fuga, rotazione e scorrimento assiale. Una gola che trattiene radialmente può scorrere lungo l'asta |
@@ -23,6 +25,8 @@ Usa attrito o gravità come elementi funzionali solo se l'intero intervallo d'us
 5. Applica le azioni inverse come verifica geometrica. Cerca una sequenza di traslazione, rotazione, apertura a leva e sfilamento che aggiri il fermo senza premere il comando. Verifica anche che il percorso intenzionale di rimozione sia praticabile senza utensili o parti sciolte se così richiesto. Documenta pose, gioco minimo, sovrapposizione utile, eventuale via di fuga e limite della verifica.
 
 ## Dimensionare una linguetta o una molla a lamina
+
+Per un fermo a due linguette simmetriche distingui primo inserimento, scatto di servizio e battuta contro l'estrazione. Per ogni strozzatura confronta la larghezza esterna dei denti con la luce della finestra. Sottrai la chiusura totale richiesta dalla fessura fra le linguette alla stessa sezione. Ripeti agli estremi di tolleranza. Verifica anche collisioni fra le linguette deformate e materiale di supporto rimasto nella guida. Un modello che permette ai due rami di attraversarsi può simulare un montaggio impossibile. Se il margine è confrontabile con l'errore dimensionale, prova la sola coppia guida e cursore prima di replicarla.
 
 Per una lamina rettilinea snella incastrata a un estremo, piena, omogenea, a sezione rettangolare costante, con piccole deformazioni elastiche e spinta trasversale all'estremo libero, usa il modello seguente. E è il modulo efficace nella direzione di lavoro in N/mm². L è la lunghezza libera fino al contatto, b la larghezza e t lo spessore lungo la flessione. Espressi in mm, includono la geometria realmente stampabile. Indica con y lo spostamento trasversale rispetto alla forma scarica.
 

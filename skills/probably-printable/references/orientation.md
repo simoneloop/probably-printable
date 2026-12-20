@@ -15,6 +15,10 @@ Preferisci continuità e funzionamento. A parità di affidabilità scegli il com
 
 ## Rinforzo continuo
 
+- Per un perno con asse lungo Z di stampa e carico trasversale verifica la flessione alla radice e la trazione che tende a separare gli strati. Evita questa posa quando il carico è importante. Confronta perno nel piano del piatto, appoggio su due lati o riduzione dello sbalzo. Ricontrolla rotondità, ponti e giochi dopo la rotazione.
+- Per clip e linguette elastiche preferisci, quando possibile, lunghezza e spostamento di flessione nel piano XY. Segui i cordoni dalla base alla punta sulla faccia tesa. Se ciò richiede supporti intrappolati o indebolisce un'altra sezione portante, confronta un orientamento alternativo o separa il componente. Verifica i cicli con un provino nella posa scelta.
+- Nelle zone flesse confronta prima l'aumento dei perimetri continui sulle facce tese con l'aumento del riempimento. Verifica la nuova rigidezza e la corsa se la parte deve flettersi. Un aumento locale delle pareti può interrompere proprio quei contorni.
+
 - Se una radice si rompe in piano, seziona il CAD prima, dentro e dopo il cambio di sezione. Cerca contatti solo tangenti, colli, spigoli e volumi duplicati. Unisci i solidi strutturali con sovrapposizione reale. Non fondere organi mobili o parti smontabili.
 - Prolunga la sezione resistente oltre la zona caricata e raccorda gradualmente la nervatura ai due elementi. Mantieni libero il percorso di montaggio. Nella parte elastica verifica che il rinforzo non sposti la flessione in un nuovo intaglio o impedisca la corsa.
 - Controlla in anteprima i primi strati di ciascun ramo, il primo incontro e gli strati adiacenti. Una parete sulla superficie di contatto oppure isole che si uniscono solo alla sommità richiedono un controllo dei cordoni. Segui i perimetri su entrambi i lati della radice e verifica se le giunzioni di inizio e fine linea si accumulano nella sezione tesa. Usa [paths.md](paths.md) per la verifica mirata.

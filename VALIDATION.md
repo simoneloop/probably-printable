@@ -1,10 +1,18 @@
-# Validation record for 0.2.0
+# Validation record
 
-## Repeatable software checks
+## 0.3.0 • Read-only review of an existing modular arm
+
+The review matched the seven printable meshes to the source geometry and used the current connectors in place of superseded keys in an older assembly. Temporary SolidCraft MCP checks found no rigid interference in the long and short nominal configurations. With the sleeves and pins fixed relative to each upstream member, simultaneous rotations of 0.5 degrees at both joints in either direction were clear. One degree per joint in the tested positive direction produced four intersections. These are sampled poses, not measured backlash or a prediction of elastic deflection.
+
+The first insertion of a split latch had only 0.02 mm of nominal total clearance after squeezing. A four-plate slice also showed support paths entering the two latch guides. A single physical mating pair would be needed to verify assembly and release. A separate rod fit check distinguished a narrow entry throat from actual axial retention. No private model files are included.
+
+## 0.2.0 • Initial regression exercises
+
+### Repeatable software checks
 
 From the repository root run `python -B -m unittest discover -s tests -v`. The suite covers fit calculations, file isolation, incomplete reports, malformed flags, per-layer toolpaths, an interrupted modifier boundary and package links. Tests use synthetic inputs. They require neither a printer nor private design files.
 
-## Integration exercises
+### Integration exercises
 
 These were separate development runs with private inputs. The repository excludes personal models, photos and printer profiles.
 

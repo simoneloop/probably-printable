@@ -36,7 +36,7 @@ The last argument is the internal plater_id. Review the reported changes. The sc
 
 ## Where to start
 
-The [skill](skills/probably-printable/SKILL.md) loads focused guides for the job. See [failure analysis](skills/probably-printable/references/failure-analysis.md) for a broken part, [mechanisms](skills/probably-printable/references/mechanisms.md) for a latch, and [project management](skills/probably-printable/references/projects.md) for multi-plate updates and editable text.
+The [skill](skills/probably-printable/SKILL.md) loads focused guides for the job. See [failure analysis](skills/probably-printable/references/failure-analysis.md) for a broken part, [mechanisms](skills/probably-printable/references/mechanisms.md) for a latch, [modules and grips](skills/probably-printable/references/modules-grip.md) for interchangeable parts and ergonomics, and [project management](skills/probably-printable/references/projects.md) for selective reprints and editable text.
 
 | Read-only tool | What it checks |
 |---|---|
