@@ -1,0 +1,4 @@
+interface:
+  display_name: "Probably Printable"
+  short_description: "Progetta parti, verifica incastri e aggiorna progetti 3MF"
+  default_prompt: "Usa $probably-printable per progettare e verificare questo oggetto stampabile."

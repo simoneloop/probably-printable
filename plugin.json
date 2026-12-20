@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "probably-printable",
+  "version": "0.1.0",
+  "description": "Design FDM parts with SolidCraft MCP and check multi-plate 3MF projects in Codex."
+}
