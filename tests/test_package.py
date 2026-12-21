@@ -8,24 +8,22 @@ SKILL = ROOT / "skills/probably-printable"
 
 
 class Package(unittest.TestCase):
-    def test_installed_references(self):
-        pending = [SKILL / "SKILL.md"]
-        seen = set()
-        while pending:
-            path = pending.pop()
-            if path in seen:
-                continue
-            seen.add(path)
+    def test_single_checklist(self):
+        instruction = SKILL / "SKILL.md"
+        self.assertEqual(list(SKILL.rglob("*.md")), [instruction])
+        text = instruction.read_text(encoding="utf8")
+        groups = re.split(r"^## \d+\. .+$", text, flags=re.MULTILINE)[1:]
+        self.assertEqual([g.count("\n- ") for g in groups], [9, 8, 8, 9, 7, 10, 8, 10])
+
+    def test_package_links(self):
+        for path in (SKILL / "SKILL.md", ROOT / "README.md"):
             text = path.read_text(encoding="utf8")
             self.assertNotIn(chr(0xfffd), text)
             for link in re.findall(r"\]\(([^)]+)\)", text):
                 if link.startswith(("https://", "http://", "#")):
                     continue
                 dest = (path.parent / link.split("#")[0]).resolve()
-                self.assertTrue(dest.is_relative_to(SKILL) and dest.is_file(), link)
-                if dest.suffix == ".md":
-                    pending.append(dest)
-        self.assertEqual(seen - {SKILL / "SKILL.md"}, set((SKILL / "references").glob("*.md")))
+                self.assertTrue(dest.is_relative_to(path.parent) and dest.exists(), link)
 
     def test_identity(self):
         manifest = json.loads((ROOT / "plugin.json").read_text())

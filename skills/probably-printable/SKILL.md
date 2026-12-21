@@ -1,39 +1,101 @@
 ---
 name: probably-printable
-description: Progetta e riesamina parti e assiemi per stampa 3D a filamento FDM o FFF tramite SolidCraft MCP. Usa per CAD stampabile, modularità, ergonomia, incastri, meccanismi, rotture, supporti, orientamento, ottimizzazione e verifica dei percorsi o aggiornamenti di progetti 3MF multipiatto. Also for filament printing, snap fits, mechanical failures and slicer checks.
+description: Progetta e verifica pezzi per stampa 3D a filamento (FDM/FFF) con SolidCraft via MCP. Usa per incastri, assiemi modulari, parti rotte, orientamento, supporti, controlli del G-code e aggiornamenti di progetti 3MF multipiatto.
 ---
 
 # Probably Printable
 
-Rispondi nella lingua dell'utente. Rispetta la fase richiesta. Per una discussione o uno schizzo fermati al confronto. Per una revisione analizza il progetto in sola lettura, ordina i problemi per conseguenze e indica evidenza, incertezza, correzione minima e controprova. Se è richiesta la realizzazione, costruisci e verifica. Per una modifica conserva quanto già funziona.
+Usa SolidCraft via MCP per il CAD. Applica solo i punti pertinenti.
 
-## Prima di decidere
+## 1. Meccanica
 
-- Identifica obiettivo, verso d'uso e gravità, ingombri, presa, carichi, cicli, ambiente, accesso, montaggio, pezzi da riutilizzare e strumenti disponibili. Cerca prima nelle prove e nei file del progetto. Distingui misure, quote derivate e ipotesi. Le foto senza scala documentano la forma. Chiedi solo dati mancanti decisivi.
-- Ricava dal profilo o dall'utente stampante, volume utile, zone escluse, ugello, materiale, piano e slicer. Non fissare una marca o una taglia. Se mancano dati, procedi col CAD parametrico dove possibile e specifica quali verifiche restano sospese.
-- Parti sempre dalla soluzione meccanica più semplice che soddisfa i requisiti. Confronta numero di gesti, parti sciolte, possibili guasti e ferramenta già disponibile. Giustifica ogni snodo o fermo aggiuntivo con una funzione verificabile. Valuta il monopezzo in base a giochi, orientamento e accessibilità.
-- Fissa criteri osservabili prima di modellare. Se una proposta, anche dell'utente, espone a un cedimento concreto, spiegane il meccanismo prima di adottarla. Mostra la quota, il percorso del carico o la prova che lo segnala. Confronta una soluzione più semplice a parità di requisiti, conserva le preferenze compatibili e distingui il rischio ipotizzato dal difetto osservato.
-- Per un guasto leggi subito [Diagnosi e controprove](references/failure-analysis.md). Registra il caso che fallisce, l'alternativa e la prova che li distingue. Riproduci la condizione prima di proporre altre varianti.
+- Parti dal meccanismo più semplice che svolge la funzione.
+- Segui le forze fino agli appoggi considerando gravità, torsione, flessione e strattoni.
+- Verifica i giunti alla massima estensione. A parità di peso, una leva più lunga li sollecita di più.
+- Tieni il carico principale lontano da linguette, dentini e piccoli perni.
+- Orienta la chiusura perché il peso la mantenga in sede.
+- Scarica il peso su battute e appoggi ampi.
+- Varia gradualmente la sezione alla radice degli innesti.
+- Raccorda gli spigoli interni dove si concentrano gli sforzi.
+- Prova a sfilare il giunto e a farlo ruotare facendo leva da entrambi i lati.
 
-## Guide da usare nel lavoro
+## 2. Orientamento e supporti
 
-Leggi le guide pertinenti prima della rispettiva operazione. Combinale quando i vincoli si influenzano.
+- Scegli come appoggiare ogni pezzo sul piatto mentre lo disegni.
+- Allinea gli sforzi principali al piano degli strati.
+- Evita perni verticali caricati di traverso.
+- Quando possibile, orienta clip e linguette perché flettano nel piano XY.
+- Evita supporti nelle guide, nelle cavità e nei meccanismi difficili da raggiungere.
+- Preferisci smussi autoportanti e aperture accessibili. Le alette di supporto (*support fins*) restano sperimentali, solo su richiesta.
+- Verifica subito gli ingombri sul piatto utile della stampante in uso.
+- Considera la risposta del filamento in uso a urti e flessioni ripetute.
 
-| Operazione | Procedura |
-|---|---|
-| Costruire, modificare o mostrare il modello reale | [SolidCraft tramite MCP](references/solidcraft.md). Proteggi il documento attivo e verifica il sorgente. |
-| Selezionare materiale, stimare deformazioni o durata | [Materiali](references/materials.md) e [carichi e rinforzi](references/structures.md). Segui il carico fino ai vincoli anche a leva massima. |
-| Accoppiare, replicare o scalare pezzi | [Tolleranze](references/tolerances.md). Misura entrambi gli assi, i giochi estremi e le sezioni funzionali. Usa `scripts/check_fit.py` dove applicabile. |
-| Assiemi smontabili, moduli, prolunghe e oggetti impugnati | [Modularità ed ergonomia](references/modules-grip.md). Verifica sostituzione del singolo pezzo, interfacce comuni, lunghezze utili, presa e postura del polso. |
-| Clip, cerniere, molle, pulsanti e chiusure | [Meccanismi](references/mechanisms.md) insieme a tolleranze, materiali e carichi. Controlla corsa completa, rotazione, rilascio, ritorno e possibili uscite. |
-| Preparare una parte per la stampa | [Orientamento e consumi](references/orientation.md) e [supporti](references/supports.md). Le support fins sono sperimentali e disattivate salvo richiesta. |
-| Creare o aggiornare file, piatti o scritte | [Gestione progetto](references/projects.md). Un solo 3MF per prodotto, nome significativo e stabile, piatti nominati, sorgenti separati. Aggiorna solo ciò che serve, niente versioni numerate salvo richiesta. |
-| Affettare o verificare una stampa | [Slicing](references/slicing.md) e, per sezioni strutturali o rotture, [continuità dei percorsi](references/paths.md). Verifica radici e confini dei modificatori in sezioni distinte. Cerca isole, pareti interne, supporti e avvisi anche nell'archivio. |
+## 3. Resistenza e consumi
 
-I comandi Python sono relativi alla cartella di questa skill. I controlli specifici di uno slicer valgono per i formati descritti. Se incompatibili esegui verifiche equivalenti con lo slicer effettivo, registra i limiti e non interpretare dati assenti come esito positivo.
+- Mantieni continui i perimetri lungo il pezzo e attraverso gli innesti.
+- Aumenta le pareti dove il pezzo flette.
+- Adatta il riempimento allo sforzo locale.
+- Evita riempimenti elevati su tutto il modello.
+- Controlla se i modificatori delle pareti interrompono i percorsi ai loro bordi.
+- Se basta, modifica solo il riempimento per conservare i perimetri.
+- Estendi il rinforzo oltre la zona critica e raccordalo gradualmente.
+- Confronta il beneficio atteso con i grammi e i minuti aggiunti.
 
-## Quando fermarsi e cosa consegnare
+## 4. Incastro e montaggio
 
-1. Confronta obiettivi e misure effettive. Se trovi una collisione, una via di fuga, una parete interrotta o una modifica collaterale, correggi la causa e ripeti il controllo mirato insieme alle prove già superate che la modifica può invalidare. Se manca una misura o una prova fisica decisiva, indica il limite e proponi il campione più piccolo che riproduce davvero il problema.
-2. Per un progetto pronto alla stampa riapri il candidato completo, verifica piatti e parametri effettivi e affetta prima di sostituire il master. Conserva l'originale in caso di fallimento. Pulisci solo gli intermedi creati da te. Non avviare stampe, invii o pubblicazioni senza richiesta.
-3. Consegna collegamenti, modifiche, orientamento d'uso e di stampa, ordine di montaggio e smontaggio, esiti e avvisi. Per ogni revisione indica esplicitamente cosa ristampare e cosa riutilizzare, con piatto, pezzo, quantità e condizioni. In una diagnosi senza modifiche chiarisci se conviene sospendere nuove stampe. Quando utili riporta tempi, grammi e supporti per piatto. Distingui analisi dimensionale, simulazione CAD, verifica dei percorsi e prova al banco. Non dedurre portata, durata o presa reale dal solo slicing.
+- Preferisci innesti rapidi, intuitivi e senza attrezzi.
+- Evita filettature stampate per gli smontaggi frequenti.
+- Riduci i pezzi sciolti che si possono perdere.
+- Integra i fermi e rendi prigionieri i cursori.
+- Blocca lo sgancio accidentale con un ostacolo fisico.
+- Evita chiusure affidate al solo attrito.
+- Calibra il gioco per lato sui due assi con una prova sulla stampante reale.
+- Ricalcola i giochi quando cambi scala. Ingrandendo entrambi i pezzi aumenti anche il gioco.
+- Conserva gli accoppiamenti con i pezzi già stampati.
+
+## 5. Modularità ed ergonomia
+
+- Rendi ogni componente sostituibile singolarmente.
+- Usa la stessa interfaccia sui moduli intercambiabili.
+- Personalizza la lunghezza con tratti regolabili o modulari, limitando gli snodi.
+- Controlla peso e bilanciamento dell’assieme in uso.
+- Verifica la posizione naturale di mano e polso.
+- Arrotonda l’impugnatura ed elimina gli spigoli che premono sulla mano.
+- Valuta la presa nelle condizioni reali, anche in movimento, sul bagnato o con una mano.
+
+## 6. Verifica e collaudo
+
+- Uno slicing riuscito da solo non garantisce la stampabilità. Leggi anche gli avvisi.
+- Segui i percorsi nel G-code nelle sezioni critiche, anche a pezzo disteso.
+- Controlla primi strati, sbalzi, ponti e isole che si uniscono solo più in alto.
+- Verifica dove lo slicer ha davvero generato i supporti e come si rimuovono.
+- Cerca interferenze lungo tutta la corsa nel CAD, inclusi montaggio e smontaggio.
+- Simula sganci e cedimenti plausibili in più direzioni.
+- Distingui la verifica degli ingombri da quella della resistenza.
+- Se il risultato è incerto, prepara il provino più piccolo che riproduce il problema.
+- Prima di correggere una rottura, esamina la frattura e confrontala con i percorsi di stampa.
+- Distingui i controlli digitali dal collaudo fisico. Dichiara le prove ancora necessarie.
+
+## 7. Progetto e consegna
+
+- Mantieni un solo 3MF multipiatto per prodotto. Dai nomi chiari e stabili al file, ai piatti e ai pezzi.
+- Aggiorna solo il piatto richiesto. Verifica prima di sostituire il file, senza copie numerate. Rimuovi i tuoi file temporanei.
+- Salva orientamento, filamento e parametri di stampa nel 3MF.
+- Riapri il progetto nello slicer e verifica le impostazioni effettive per piatto e oggetto.
+- Conserva il CAD modificabile e l’assieme STEP nella cartella dei sorgenti.
+- Ricava le immagini tecniche dal CAD reale.
+- Per i testi personalizzabili, riapri, modifica e verifica che la scritta resti visibile nello slicing.
+- Indica per piatto quali pezzi ristampare, in che quantità e quali riutilizzare.
+
+## 8. Metodo di lavoro
+
+- Privilegia soluzioni pratiche e immediate.
+- Usa la stampante e il filamento indicati dall’utente o dal suo profilo.
+- Evita acquisti di ferramenta e componenti extra quando possibile.
+- Riporta consumo e tempo di stampa quando disponibili.
+- Riduci al minimo pulizia e rifiniture.
+- Mostra come funziona e si monta il modello prima della stampa.
+- Limita la ristampa ai pezzi che devono cambiare.
+- Cerca i difetti prima della consegna, correggili e ripeti la prova.
+- Se una proposta dell’utente ha un difetto meccanico concreto, spiega il rischio e proponi una correzione.
+- Parti dai progetti già collaudati dall’utente e conservane le quote che funzionano.
