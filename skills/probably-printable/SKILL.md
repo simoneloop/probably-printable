@@ -25,7 +25,7 @@ Usa SolidCraft via MCP per il CAD. Applica solo i punti pertinenti.
 - Allinea gli sforzi principali al piano degli strati.
 - Evita perni verticali caricati di traverso.
 - Quando possibile, orienta clip e linguette perché flettano nel piano XY.
-- Evita supporti nelle guide, nelle cavità e nei meccanismi difficili da raggiungere.
+- Per tenere liberi fori, guide e cavità, valuta se il profilo in uso consente di stampare a ponte tra due appoggi.
 - Preferisci smussi autoportanti e aperture accessibili. Le alette di supporto (*support fins*) restano sperimentali, solo su richiesta.
 - Verifica subito gli ingombri sul piatto utile della stampante in uso.
 - Considera la risposta del filamento in uso a urti e flessioni ripetute.
@@ -66,9 +66,9 @@ Usa SolidCraft via MCP per il CAD. Applica solo i punti pertinenti.
 ## 6. Verifica e collaudo
 
 - Uno slicing riuscito da solo non garantisce la stampabilità. Leggi anche gli avvisi.
-- Segui i percorsi nel G-code nelle sezioni critiche, anche a pezzo disteso.
-- Controlla primi strati, sbalzi, ponti e isole che si uniscono solo più in alto.
-- Verifica dove lo slicer ha davvero generato i supporti e come si rimuovono.
+- Controlla le sezioni critiche nel G-code del piatto effettivo, anche a pezzo disteso. Per una stampa avviata verifica, se disponibile, il file inviato.
+- Controlla primi strati, sbalzi e isole che si uniscono solo più in alto. Per ogni ponte verifica luce, direzione e strati sottostanti. Anche un tratto marcato “Bridge” può avere supporti sotto.
+- Preferisci supporti esterni che si stacchino in un pezzo solo. Valuta «Solo dal piatto» per oggetto. Verifica nel G-code che gli sbalzi critici siano sostenuti e i passaggi interni liberi.
 - Cerca interferenze lungo tutta la corsa nel CAD, inclusi montaggio e smontaggio.
 - Simula sganci e cedimenti plausibili in più direzioni.
 - Distingui la verifica degli ingombri da quella della resistenza.
@@ -81,7 +81,7 @@ Usa SolidCraft via MCP per il CAD. Applica solo i punti pertinenti.
 - Mantieni un solo 3MF multipiatto per prodotto. Dai nomi chiari e stabili al file, ai piatti e ai pezzi.
 - Aggiorna solo il piatto richiesto. Verifica prima di sostituire il file, senza copie numerate. Rimuovi i tuoi file temporanei.
 - Salva orientamento, filamento e parametri di stampa nel 3MF.
-- Riapri il progetto nello slicer e verifica le impostazioni effettive per piatto e oggetto.
+- Riapri il progetto e verifica le impostazioni effettive per piatto e oggetto. Dopo uno spostamento ripeti lo slicing e ricontrolla fori e guide.
 - Conserva il CAD modificabile e l’assieme STEP nella cartella dei sorgenti.
 - Ricava le immagini tecniche dal CAD reale.
 - Per i testi personalizzabili, riapri, modifica e verifica che la scritta resti visibile nello slicing.
@@ -98,4 +98,4 @@ Usa SolidCraft via MCP per il CAD. Applica solo i punti pertinenti.
 - Limita la ristampa ai pezzi che devono cambiare.
 - Cerca i difetti prima della consegna, correggili e ripeti la prova.
 - Se una proposta dell’utente ha un difetto meccanico concreto, spiega il rischio e proponi una correzione.
-- Parti dai progetti già collaudati dall’utente e conservane le quote che funzionano.
+- Conserva quote e impostazioni già collaudate dall’utente. Quando provi una modifica, cambia una variabile alla volta.
