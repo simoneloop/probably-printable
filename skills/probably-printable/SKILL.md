@@ -1,6 +1,6 @@
 ---
 name: probably-printable
-description: Progetta e verifica pezzi per stampa 3D a filamento (FDM/FFF) con SolidCraft via MCP. Usa per incastri, assiemi modulari, parti rotte, orientamento, supporti, controlli del G-code e aggiornamenti di progetti 3MF multipiatto.
+description: Progetta e verifica pezzi per stampa 3D a filamento (FDM/FFF) con SolidCraft via MCP. Usa per incastri, assiemi modulari, parti rotte, orientamento, supporti, stime di consumo, controlli del G-code e aggiornamenti di progetti 3MF multipiatto.
 ---
 
 # Probably Printable
@@ -39,7 +39,7 @@ Usa SolidCraft via MCP per il CAD. Applica solo i punti pertinenti.
 - Controlla se i modificatori delle pareti interrompono i percorsi ai loro bordi.
 - Se basta, modifica solo il riempimento per conservare i perimetri.
 - Estendi il rinforzo oltre la zona critica e raccordalo gradualmente.
-- Confronta il beneficio atteso con i grammi e i minuti aggiunti.
+- Valuta il beneficio della modifica geometrica confrontando grammi e minuti a parità di profilo, orientamento, scala e copie. Misura a parte l’effetto del profilo.
 
 ## 4. Incastro e montaggio
 
@@ -66,7 +66,7 @@ Usa SolidCraft via MCP per il CAD. Applica solo i punti pertinenti.
 ## 6. Verifica e collaudo
 
 - Uno slicing riuscito da solo non garantisce la stampabilità. Leggi anche gli avvisi.
-- Controlla le sezioni critiche nel G-code del piatto effettivo, anche a pezzo disteso. Per una stampa avviata verifica, se disponibile, il file inviato.
+- Controlla le sezioni critiche nel G-code del piatto, anche a pezzo disteso. Verifica che l’anteprima corrisponda all’ultima modifica. A stampa avviata dai precedenza al file inviato.
 - Controlla primi strati, sbalzi e isole che si uniscono solo più in alto. Per ogni ponte verifica luce, direzione e strati sottostanti. Anche un tratto marcato “Bridge” può avere supporti sotto.
 - Preferisci supporti esterni che si stacchino in un pezzo solo. Valuta «Solo dal piatto» per oggetto. Verifica nel G-code che gli sbalzi critici siano sostenuti e i passaggi interni liberi.
 - Cerca interferenze lungo tutta la corsa nel CAD, inclusi montaggio e smontaggio.
@@ -80,8 +80,8 @@ Usa SolidCraft via MCP per il CAD. Applica solo i punti pertinenti.
 
 - Mantieni un solo 3MF multipiatto per prodotto. Dai nomi chiari e stabili al file, ai piatti e ai pezzi.
 - Aggiorna solo il piatto richiesto. Verifica prima di sostituire il file, senza copie numerate. Rimuovi i tuoi file temporanei.
-- Salva orientamento, filamento e parametri di stampa nel 3MF.
-- Riapri il progetto e verifica le impostazioni effettive per piatto e oggetto. Dopo uno spostamento ripeti lo slicing e ricontrolla fori e guide.
+- Salva orientamento, filamento e parametri nel 3MF. In Bambu Studio verifica che le differenze dal profilo siano registrate in `different_settings_to_system`. Se si perdono, salvale sugli oggetti interessati e riprova.
+- Riapri il 3MF come progetto nello slicer di destinazione e rifai lo slicing. Verifica pareti, tipo e densità del riempimento, strati pieni e supporti per piatto e oggetto. Dopo uno spostamento ricontrolla fori e guide.
 - Conserva il CAD modificabile e l’assieme STEP nella cartella dei sorgenti.
 - Ricava le immagini tecniche dal CAD reale.
 - Per i testi personalizzabili, riapri, modifica e verifica che la scritta resti visibile nello slicing.
@@ -92,7 +92,7 @@ Usa SolidCraft via MCP per il CAD. Applica solo i punti pertinenti.
 - Privilegia soluzioni pratiche e immediate.
 - Usa la stampante e il filamento indicati dall’utente o dal suo profilo.
 - Evita acquisti di ferramenta e componenti extra quando possibile.
-- Riporta consumo e tempo di stampa quando disponibili.
+- Per grammi, metri e tempi di ogni piatto dai priorità all’anteprima o al suo G-code. [Confronta i due G-code](scripts/check_consumption.py) se hai anche uno slicing di prova. Se disponi solo della stima da riga di comando, dichiaralo.
 - Riduci al minimo pulizia e rifiniture.
 - Mostra come funziona e si monta il modello prima della stampa.
 - Limita la ristampa ai pezzi che devono cambiare.
